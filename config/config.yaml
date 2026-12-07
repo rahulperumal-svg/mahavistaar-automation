@@ -1,0 +1,149 @@
+# Browser Configuration
+browser:
+  default: chromium  # chromium, firefox, webkit
+  headless: false
+  devtools: false
+  slow_mo: 0  # Slow down operations by N ms
+  viewport:
+    width: 1366
+    height: 768
+  launch_timeout: 30000
+  ignore_https_errors: true
+  javascript_enabled: true
+  accept_downloads: true
+  user_agent: null
+  extra_headers: {}
+  geolocation: null
+  # Permissions granted to the browser context (Playwright).
+  # Needed for in-app "Copy" buttons that use `navigator.clipboard`.
+  permissions:
+    - clipboard-read
+    - clipboard-write
+  color_scheme: null  # 'dark', 'light', 'no-preference'
+  timezone: null
+  locale: null
+
+# Browser-specific configurations
+chromium:
+  channel: null  # 'chrome', 'chrome-beta', 'chrome-dev', 'msedge', etc.
+  args: []
+
+firefox:
+  user_prefs: {}
+
+webkit: {}
+
+# Environment Configuration
+environment:
+  test_url: "https://prodaskvistaar.mahapocra.gov.in/chat"
+  staging_url: "https://prodaskvistaar.mahapocra.gov.in/chat"
+  prod_url: "https://prodaskvistaar.mahapocra.gov.in/chat"
+  default: "test"
+
+# Playwright Configuration
+playwright:
+  default_timeout: 30000  # 30 seconds
+  short_timeout: 5000     # 5 seconds
+  long_timeout: 60000     # 60 seconds
+  navigation_timeout: 30000
+  page_timeout: 30000
+  screenshot_on_failure: true
+  full_page_screenshots: false
+  retry_count: 3
+
+database:
+  enabled: false
+  host: "localhost"
+  port: 3306
+  username: "test_user"
+  password: "test_password"
+  database: "test_db"
+
+api:
+  base_url: "https://api.example.com"
+  timeout: 30
+  retry_count: 3
+  headers:
+    Content-Type: "application/json"
+    Accept: "application/json"
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} - {message}"
+  file_rotation: "10 MB"
+  retention: "7 days"
+
+# Reporting Configuration
+reporting:
+  # Basic reporting
+  allure_results_dir: "reports/allure-results"
+  html_report_dir: "reports/html"
+  screenshot_dir: "reports/screenshots"
+  traces_dir: "reports/traces"
+  videos_dir: "reports/videos"
+  database_path: "reports/test_results.db"
+
+  # Advanced reporting features
+  video_recording: false
+  video_size:
+    width: 1920
+    height: 1080
+  tracing: false
+  full_page_screenshots: false
+
+# Screenshot Configuration
+screenshot:
+  on_all_tests: true  # Take screenshots for all tests (passed and failed)
+  on_failure: true    # Take screenshots on test failure
+  quality: 90         # Image quality (1-100)
+  format: "png"       # Image format (png, jpg)
+  full_page: false    # Capture full page or viewport only
+
+  # Dashboard and analytics
+  dashboard_enabled: true
+  trend_analysis_enabled: true
+  flaky_test_detection: true
+  performance_monitoring: true
+
+  # ReportPortal integration
+  reportportal:
+    enabled: false
+    endpoint: "http://localhost:8080"
+    project: "automation_project"
+    token: ""
+
+  # Notifications
+  notifications:
+    slack:
+      enabled: false
+      webhook_url: ""
+      channel: "#automation"
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      username: ""
+      password: ""
+      recipients: []
+
+  # Report retention
+  retention_days: 30
+  auto_cleanup: true
+
+parallel_execution:
+  enabled: true
+  thread_count: 4
+  max_workers: 8
+
+test_data:
+  excel_path: "tests/test_data/TestData.xlsx"
+  csv_path: "tests/test_data/"
+  json_path: "tests/test_data/"
+
+email:
+  enabled: false
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  username: "your_email@gmail.com"
+  password: "your_password"
+  recipients: ["test@example.com"]

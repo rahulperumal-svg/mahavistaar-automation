@@ -1,0 +1,17 @@
+services:
+  mahavistaar-automation:
+    build:
+      context: .
+    container_name: mahavistaar-automation
+    restart: unless-stopped
+    environment:
+      - BROWSER=${BROWSER:-chromium}
+      - HEADLESS=${HEADLESS:-true}
+      - TEST_ENVIRONMENT=${TEST_ENVIRONMENT:-staging}
+      - PYTHONPATH=/app/src
+      - PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./config:/app/config
+    command: ["python", "-m", "pytest", "src/", "--html=reports/pytest-report.html", "--self-contained-html", "-v"]

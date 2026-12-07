@@ -1,0 +1,28 @@
+# MahaVistaar QA Automation — Python 3.13 compatible dependencies
+
+# Browser automation and test runner
+playwright>=1.52,<2
+pytest>=8.3,<9
+pytest-html>=4.1,<5
+pytest-timeout>=2.3,<3
+pytest-xdist>=3.6,<4
+pytest-rerunfailures>=14,<17
+allure-pytest>=2.13,<3
+
+# Workbook data and consolidated results
+numpy>=2.1,<3
+pandas>=2.2.3,<3
+openpyxl>=3.1.5,<4
+
+# Framework configuration, logging, screenshots, and notifications
+PyYAML>=6.0.2,<7
+python-dotenv>=1.0,<2
+loguru>=0.7,<1
+Pillow>=10.4,<12
+selenium>=4.25,<5
+requests>=2.32,<3
+boto3>=1.35,<2
+
+# Structured AgriNet judge and OpenAI-compatible SDK for OpenRouter
+pydantic-ai-slim[openai]>=2.77,<3
+openai>=3.50,<4
